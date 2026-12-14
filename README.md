@@ -29,6 +29,8 @@ add_subdirectory(lib/micro-ogg-demuxer)
 target_link_libraries(your_target PRIVATE micro_ogg_demuxer)
 ```
 
+A vendored build compiles the library with your project's own flags only. The demuxer's strict warning set (`-Wall -Wextra -Wpedantic -Wconversion` and friends) is on by default only when this repo is the top-level CMake project; pass `-DMICRO_OGG_DEMUXER_STRICT_WARNINGS=ON` to opt in from a parent. `ENABLE_WERROR` adds `-Werror` only together with that strict set.
+
 ### Basic Example
 
 ```cpp

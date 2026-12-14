@@ -16,6 +16,10 @@ if(ENABLE_SANITIZERS)
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${SANITIZER_FLAGS}")
 endif()
 
+# The tests and fuzz harness pull the library in with add_subdirectory(), so it
+# is not the top-level project here; turn its strict warning set on explicitly.
+option(MICRO_OGG_DEMUXER_STRICT_WARNINGS "Build micro_ogg_demuxer with its strict warning set" ON)
+
 # Build the demuxer from source as a host library. MICRO_OGG_DEMUXER_DEBUG is
 # enabled PUBLIC so both the library and the test share one class layout and the
 # test can read the zero-copy / buffer statistics.
