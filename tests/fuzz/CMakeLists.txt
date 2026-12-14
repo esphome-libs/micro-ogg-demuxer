@@ -44,6 +44,10 @@ if(APPLE)
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -L${LLVM_PREFIX}/lib/c++ -Wl,-rpath,${LLVM_PREFIX}/lib/c++")
 endif()
 
+# The tests and fuzz harness pull the library in with add_subdirectory(), so it
+# is not the top-level project here; turn its strict warning set on explicitly.
+option(MICRO_OGG_DEMUXER_STRICT_WARNINGS "Build micro_ogg_demuxer with its strict warning set" ON)
+
 # Build micro-ogg-demuxer as a host library (same pattern as tests/CMakeLists.txt).
 if(NOT TARGET micro_ogg_demuxer)
     add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../.. micro-ogg-demuxer-build)
